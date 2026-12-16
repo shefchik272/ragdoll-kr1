@@ -1,0 +1,89 @@
+/* Общие стили всех страниц. Здесь оформлены меню, сетки, формы, разворот паспорта и мобильная вёрстка. */
+
+/* Общие размеры, цвета и шрифты. */
+* { box-sizing: border-box; }
+body { margin: 0; background: #f8f6f1; color: #242927; font: 1rem/1.6 system-ui, sans-serif; }
+.shell { width: min(75rem, calc(100% - 2rem)); margin: auto; }
+h1, h2 { font-family: Georgia, serif; font-weight: normal; line-height: 1.1; }
+h1 { margin: 0; font-size: clamp(2.5rem, 5vw, 4rem); overflow-wrap: anywhere; }
+a { color: #294d5f; }
+figure { margin: 0; }
+img { display: block; max-width: 100%; height: auto; border-radius: .5rem; }
+figcaption, .note { font-size: .9rem; }
+.lead { max-width: 42ch; }
+
+/* Ссылка для перехода к содержимому появляется при фокусе с клавиатуры. */
+.skip-link { position: absolute; top: -4rem; }
+.skip-link:focus { top: .5rem; left: 1rem; z-index: 3; background: white; }
+
+/* Flex переносит ссылки. Браузер раскрывает меню через details. */
+.header-layout, .site-nav, .footer-layout, .section-nav, .actions, .thumbnail-block {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+.site-header, .site-footer { border-block: 1px solid #dedcd4; }
+.header-layout, .footer-layout { justify-content: space-between; padding: 1rem 0; }
+.site-footer { margin-top: 2rem; }
+.wordmark { display: flex; gap: .5rem; font: 1.5rem Georgia, serif; }
+.wordmark, .site-nav > a { text-decoration: none; }
+.site-nav [aria-current], .current-section > summary { font-weight: bold; text-decoration: underline; }
+.lesson-menu summary { cursor: pointer; }
+.lesson-links a { display: block; }
+
+/* Этим блокам хватает одной сетки. На телефоне media-правило ставит колонки друг под другом. */
+.hero, .history, .editorial, .form-grid, .field-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  align-items: start;
+}
+.hero { align-items: center; }
+.hero h1 { font-size: clamp(3.75rem, 8.5vw, 7.5rem); }
+.hero, .page-intro { padding-block: 2rem; }
+.history, .content-section, .actions, .thumbnail-block { margin-top: 1.5rem; }
+.reading-width, .calculator { max-width: 44rem; }
+
+/* Галерея подбирает число колонок по доступной ширине. cover сохраняет пропорции при обрезке. */
+.gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+.gallery-grid img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.gallery-grid figcaption span, .thumbnail-block figcaption span { display: block; }
+.full-photo { display: grid; justify-items: center; padding-top: 2rem; }
+
+/* При нехватке места прокручивается таблица. Светлый слой поверх фона помогает читать текст. */
+.table-scroll { overflow-x: auto; }
+.pattern-table { width: 100%; border-collapse: collapse; text-align: left; background: url("images/hero.jpg") center / cover; }
+.pattern-table thead, .pattern-table tbody { background: #fffaf1eb; }
+.pattern-table th, .pattern-table td { border: 1px solid #dedcd4; padding: .5rem; }
+.pattern-table caption { font-weight: bold; }
+.pattern-table img { aspect-ratio: 3 / 2; object-fit: cover; }
+
+/* Формы используют обычные поля браузера. Общие правила задают ширину полей и отступы. */
+.panel { min-width: 0; padding: 1rem; border: 1px solid #dedcd4; border-radius: .5rem; }
+.stack-form { display: grid; gap: .75rem; }
+.field-pair { gap: .75rem; }
+.stack-form label { display: block; }
+.stack-form input:not([type="radio"], [type="checkbox"]) { width: 100%; padding: .4rem; font: inherit; }
+.stack-form fieldset { min-width: 0; margin: 0; }
+button, .button { width: fit-content; padding: .6rem 1rem; border: 0; border-radius: .5rem; background: #294d5f; color: white; font: inherit; cursor: pointer; text-decoration: none; }
+pre { overflow: auto; }
+[role="status"]:empty { display: none; }
+
+/* Бланк и фото уже объединены. Обёртка задаёт координаты для HTML-полей. */
+.passport-example { max-width: 34rem; }
+.passport-scan { position: relative; container-type: inline-size; }
+.passport-scan img { width: 100%; }
+
+/* Подписи доступны скринридеру. Размер видимых полей (cqw) зависит от ширины разворота. */
+.passport-scan-data { margin: 0; }
+.passport-scan-data dt { position: absolute; clip-path: inset(50%); }
+.passport-scan-data dd { position: absolute; left: 57%; margin: 0; font: 650 clamp(.7rem, 3.6cqw, 1.15rem)/1 system-ui, sans-serif; }
+.passport-scan-data #surname { bottom: 32.5%; }
+.passport-scan-data #first-name { bottom: 24.7%; }
+.passport-scan-data #birth-year { bottom: 16.9%; }
+
+/* На узком экране формы и текст идут в одну колонку. */
+@media (max-width: 42rem) {
+  .hero, .history, .editorial, .form-grid, .field-pair { grid-template-columns: minmax(0, 1fr); }
+}

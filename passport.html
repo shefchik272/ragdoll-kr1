@@ -1,0 +1,90 @@
+<!doctype html>
+<!-- Страница показывает чтение фамилии, имени и года рождения из DOM и содержит скриншот консоли. -->
+<html lang="ru" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DOM_JS. Считываем информацию из DOM — Рэгдолл</title>
+  <link rel="icon" href="images/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="js/passport.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">К содержанию</a>
+<!-- Общее меню. aria-current отмечает ссылку на открытый документ. -->
+<header class="site-header">
+  <div class="shell header-layout">
+    <a class="wordmark" href="index.html">
+      <img src="images/mark.svg" width="32" height="32" alt="">
+      <span>Рэгдолл</span>
+    </a>
+    <nav class="site-nav" aria-label="Основное меню">
+      <a href="breed.html">О породе</a>
+      <a href="care.html">Уход</a>
+      <a href="gallery.html">Галерея</a>
+      <a href="prepare.html">Перед тем как завести</a>
+      <!-- details и summary открывают подменю без JavaScript. -->
+      <details class="lesson-menu" class="current-section">
+        <summary>Учебные задания</summary>
+        <div class="lesson-links">
+          <a href="passport.html" aria-current="page">Считывание из DOM</a>
+          <a href="latin.html">Кириллица → латиница</a>
+          <a href="task.html">Задача №1011</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+<main id="content" class="shell">
+  <header class="page-intro">
+      <h1>DOM_JS. Считываем информацию из DOM</h1>
+      <p class="lead">Учебный макет паспорта и чтение трёх полей в консоли браузера.</p>
+      <nav class="section-nav" aria-label="На этой странице">
+        <a href="#passport">Макет паспорта</a><a href="#reading">Команды</a><a href="#screenshot">Скриншот</a>
+      </nav>
+    </header>
+
+    <!-- Бланк и портрет хранятся в одном файле. Поверх изображения расположены только HTML-поля. -->
+    <figure id="passport" class="passport-example">
+      <div class="passport-scan">
+        <img src="images/passport-ragdoll.jpg" width="720" height="900" alt="Учебный разворот паспорта с фотографией рэгдолла">
+        <!-- ID используются в командах консоли и в скрипте чтения DOM. -->
+        <dl class="passport-scan-data">
+          <dt>Фамилия</dt><dd id="surname">Шевцов</dd>
+          <dt>Имя</dt><dd id="first-name">Александр</dd>
+          <dt>Год рождения</dt><dd id="birth-year">2002</dd>
+        </dl>
+      </div>
+      <figcaption>Учебный разворот страниц 2 и 3 паспорта.</figcaption>
+    </figure>
+
+    <section id="reading" class="content-section reading-width">
+      <h2>Чтение полей</h2>
+      <p>Команды находят элементы по ID и читают их видимый текст.</p>
+      <pre><code>document.getElementById('surname').innerText
+  document.getElementById('first-name').innerText
+  document.getElementById('birth-year').innerText</code></pre>
+      <button id="read-dom" type="button">Считать данные</button>
+      <p id="dom-result" role="status"></p>
+    </section>
+    <section id="screenshot" class="content-section reading-width">
+      <h2>Скриншот консоли</h2>
+      <figure class="console-photo">
+        <a href="images/dom-console.png" target="_blank" rel="noopener">
+          <img src="images/dom-console.png" alt="Консоль браузера с фамилией, именем и годом рождения, полученными из DOM">
+        </a>
+        <figcaption>Команды и их результаты. Нажмите, чтобы открыть скриншот полностью.</figcaption>
+      </figure>
+    </section>
+</main>
+<footer class="site-footer">
+  <div class="shell footer-layout">
+    <span>Александр Шевцов · КР 1</span>
+    <!-- Якорь на другой странице, внешний источник и возврат наверх. -->
+    <a href="prepare.html#contacts">Контакты</a>
+    <a href="https://tica.org/breed/ragdoll/" target="_blank" rel="noopener">Профиль TICA ↗</a>
+    <a href="#top">К началу ↑</a>
+  </div>
+</footer>
+</body>
+</html>

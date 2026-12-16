@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- Страница объясняет, как подготовить дом и ухаживать за рэгдоллом. -->
+<html lang="ru" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Уход — Рэгдолл</title>
+  <link rel="icon" href="images/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#content">К содержанию</a>
+<!-- Общее меню. aria-current отмечает ссылку на открытый документ. -->
+<header class="site-header">
+  <div class="shell header-layout">
+    <a class="wordmark" href="index.html">
+      <img src="images/mark.svg" width="32" height="32" alt="">
+      <span>Рэгдолл</span>
+    </a>
+    <nav class="site-nav" aria-label="Основное меню">
+      <a href="breed.html">О породе</a>
+      <a href="care.html" aria-current="page">Уход</a>
+      <a href="gallery.html">Галерея</a>
+      <a href="prepare.html">Перед тем как завести</a>
+      <!-- details и summary открывают подменю без JavaScript. -->
+      <details class="lesson-menu">
+        <summary>Учебные задания</summary>
+        <div class="lesson-links">
+          <a href="passport.html">Считывание из DOM</a>
+          <a href="latin.html">Кириллица → латиница</a>
+          <a href="task.html">Задача №1011</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+<main id="content" class="shell">
+  <header class="page-intro">
+    <h1>Уход за рэгдоллом</h1>
+    <p class="lead">Подготовьте дом к приезду кошки и предусмотрите время для игр и ухода за шерстью.</p>
+    <nav class="section-nav" aria-label="На этой странице">
+      <a href="#home">Подготовка дома</a><a href="#routine">Регулярный уход</a><a href="#supplies">Список вещей</a>
+    </nav>
+  </header>
+  <div class="editorial">
+    <div class="flow">
+      <section id="home">
+        <h2>Подготовка дома</h2>
+        <ol>
+          <li>Выберите тихое место, где кошка сможет освоиться.</li>
+          <li>Поставьте лоток отдельно от мисок.</li>
+          <li>Уберите доступные провода и проверьте, как защищены окна.</li>
+        </ol>
+      </section>
+      <section id="routine">
+        <h2>Регулярный уход</h2>
+        <ul>
+          <li>Расчёсывайте шерсть, уделяя внимание участкам за ушами.</li>
+          <li>Меняйте воду и мойте миски.</li>
+          <li>Предлагайте игры, в которых кошка может преследовать и ловить игрушку.</li>
+        </ul>
+      </section>
+      <section id="supplies">
+        <h2>Что подготовить</h2>
+        <!-- Вложенный список находится внутри пункта внешнего списка. -->
+        <ul>
+          <li>Для сна и отдыха
+            <ul><li>Лежанка или мягкий плед</li><li>Место, где можно спрятаться</li></ul>
+          </li>
+          <li>Для повседневного ухода
+            <ul><li>Расчёска и когтеточка</li><li>Лоток, наполнитель и совок</li></ul>
+          </li>
+          <li>Для поездок — переноска</li>
+        </ul>
+        <a class="text-link" href="prepare.html#checklist">Чек-лист будущего владельца →</a>
+      </section>
+    </div>
+    <figure class="inset-photo">
+      <img src="images/kitten.jpg" width="1200" height="800" alt="Котёнок рэгдолла сидит на вязаном пледе">
+      <figcaption>Мягкий плед подойдёт для спокойного уголка.</figcaption>
+    </figure>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="shell footer-layout">
+    <span>Александр Шевцов · КР 1</span>
+    <!-- Якорь на другой странице, внешний источник и возврат наверх. -->
+    <a href="prepare.html#contacts">Контакты</a>
+    <a href="https://tica.org/breed/ragdoll/" target="_blank" rel="noopener">Профиль TICA ↗</a>
+    <a href="#top">К началу ↑</a>
+  </div>
+</footer>
+</body>
+</html>

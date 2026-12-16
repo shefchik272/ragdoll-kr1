@@ -1,0 +1,75 @@
+<!doctype html>
+<!-- Галерея показывает фотографии с подписями и содержит ссылку с миниатюры на крупное фото. -->
+<html lang="ru" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Галерея — Рэгдолл</title>
+  <link rel="icon" href="images/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#content">К содержанию</a>
+<!-- Общее меню. aria-current отмечает ссылку на открытый документ. -->
+<header class="site-header">
+  <div class="shell header-layout">
+    <a class="wordmark" href="index.html">
+      <img src="images/mark.svg" width="32" height="32" alt="">
+      <span>Рэгдолл</span>
+    </a>
+    <nav class="site-nav" aria-label="Основное меню">
+      <a href="breed.html">О породе</a>
+      <a href="care.html">Уход</a>
+      <a href="gallery.html" aria-current="page">Галерея</a>
+      <a href="prepare.html">Перед тем как завести</a>
+      <!-- details и summary открывают подменю без JavaScript. -->
+      <details class="lesson-menu">
+        <summary>Учебные задания</summary>
+        <div class="lesson-links">
+          <a href="passport.html">Считывание из DOM</a>
+          <a href="latin.html">Кириллица → латиница</a>
+          <a href="task.html">Задача №1011</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+<main id="content" class="shell">
+  <header class="page-intro">
+    <h1>Галерея</h1>
+    <p class="lead">Три рисунка шерсти в одной фотосерии.</p>
+  </header>
+  <div class="gallery-grid">
+    <figure id="bicolor">
+      <img src="images/hero.jpg" width="1440" height="1080" alt="Рэгдолл биколор у светлой шторы">
+      <figcaption><strong>Биколор</strong><span>Белая отметина на морде напоминает перевёрнутую V.</span></figcaption>
+    </figure>
+    <figure id="window">
+      <img src="images/window.jpg" width="1200" height="800" alt="Рэгдолл колорпойнт лежит у окна">
+      <figcaption><strong>Колорпойнт</strong><span>Более тёмные участки на ушах, морде и лапах.</span></figcaption>
+    </figure>
+    <figure id="kitten">
+      <img src="images/kitten.jpg" width="1200" height="800" alt="Котёнок миттед с белыми передними лапами">
+      <figcaption><strong>Миттед</strong><span>У котёнка белые передние «варежки».</span></figcaption>
+    </figure>
+  </div>
+  <figure class="thumbnail-block">
+    <!-- Маленький файл открывает отдельную страницу, которая центрирует фото 600 × 400. -->
+    <a href="photo.html" target="_blank" rel="noopener">
+      <img src="images/window-thumb.jpg" width="100" height="66" alt="Открыть портрет у окна в новой вкладке">
+    </a>
+    <figcaption>Портрет у окна · 600 × 400 px <span>Нажмите на миниатюру, чтобы открыть фото в новой вкладке.</span></figcaption>
+  </figure>
+  <p class="note">Иллюстрации сгенерированы для учебного сайта.</p>
+</main>
+<footer class="site-footer">
+  <div class="shell footer-layout">
+    <span>Александр Шевцов · КР 1</span>
+    <!-- Якорь на другой странице, внешний источник и возврат наверх. -->
+    <a href="prepare.html#contacts">Контакты</a>
+    <a href="https://tica.org/breed/ragdoll/" target="_blank" rel="noopener">Профиль TICA ↗</a>
+    <a href="#top">К началу ↑</a>
+  </div>
+</footer>
+</body>
+</html>

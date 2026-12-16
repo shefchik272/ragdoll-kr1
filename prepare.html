@@ -1,0 +1,109 @@
+<!doctype html>
+<!-- На этой странице находятся чек-лист будущего владельца и две формы с отправкой на учебный сервер. -->
+<html lang="ru" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Перед тем как завести — Рэгдолл</title>
+  <link rel="icon" href="images/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="js/forms.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">К содержанию</a>
+<!-- Общее меню. aria-current отмечает ссылку на открытый документ. -->
+<header class="site-header">
+  <div class="shell header-layout">
+    <a class="wordmark" href="index.html">
+      <img src="images/mark.svg" width="32" height="32" alt="">
+      <span>Рэгдолл</span>
+    </a>
+    <nav class="site-nav" aria-label="Основное меню">
+      <a href="breed.html">О породе</a>
+      <a href="care.html">Уход</a>
+      <a href="gallery.html">Галерея</a>
+      <a href="prepare.html" aria-current="page">Перед тем как завести</a>
+      <!-- details и summary открывают подменю без JavaScript. -->
+      <details class="lesson-menu">
+        <summary>Учебные задания</summary>
+        <div class="lesson-links">
+          <a href="passport.html">Считывание из DOM</a>
+          <a href="latin.html">Кириллица → латиница</a>
+          <a href="task.html">Задача №1011</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+<main id="content" class="shell">
+  <header class="page-intro">
+    <h1>Перед тем как завести</h1>
+    <p class="lead">Что обсудить дома заранее и как подготовиться к первым дням с кошкой.</p>
+    <nav class="section-nav" aria-label="На этой странице">
+      <a href="#checklist">Чек-лист</a><a href="#contacts">Контакты</a><a href="#questionnaire">Анкета</a>
+    </nav>
+  </header>
+  <section id="checklist" class="reading-width">
+    <h2>Чек-лист будущего владельца</h2>
+    <ul>
+      <li>Согласуйте, кто будет кормить кошку и убирать лоток.</li>
+      <li>Оцените расходы на питание, наполнитель и ветеринарную помощь.</li>
+      <li>Решите, кто присмотрит за кошкой во время поездок.</li>
+    </ul>
+  </section>
+  <div class="form-grid content-section">
+    <section class="panel" id="contacts">
+      <h2>Оставить контакты</h2>
+      <p class="note">Учебная форма. Используйте демонстрационные контакты. Сервер покажет полученные поля в новой вкладке.</p>
+      <!-- method задаёт HTTP-метод. В запрос попадут поля с атрибутом name. -->
+      <form class="stack-form" action="https://httpbin.org/post" method="post" target="_blank" rel="noopener">
+        <div class="field-pair">
+          <label>Фамилия<input name="surname" type="text" required></label>
+          <label>Имя<input name="first_name" type="text" required></label>
+        </div>
+        <label>Группа<input name="study_group" type="text" value="4" required></label>
+        <label>Мобильный телефон<input name="mobile_phone" type="tel" placeholder="+7 900 000-00-00" required></label>
+        <label>Электронная почта<input name="email" type="email" placeholder="student@example.com" required></label>
+        <label>Дата отправки<input name="submission_date" type="date" data-today required></label>
+        <button type="submit">Отправить контакты</button>
+      </form>
+    </section>
+    <section class="panel" id="questionnaire">
+      <h2>Анкета будущего владельца</h2>
+      <p class="note">Значения уже заполнены для проверки отправки. Используйте учебное кодовое слово.</p>
+      <form class="stack-form" action="https://httpbin.org/post" method="post" target="_blank" rel="noopener">
+        <!-- hidden передаёт тему анкеты. value и checked задают исходные значения. -->
+        <input type="hidden" name="breed" value="ragdoll">
+        <div class="field-pair">
+          <label>Как к вам обращаться<input name="visitor_name" type="text" value="Гость" required></label>
+          <label>Кошек дома<input name="cat_count" type="number" min="0" value="0" required></label>
+        </div>
+        <fieldset>
+          <legend>Какой рисунок нравится</legend>
+          <label class="choice"><input name="preferred_pattern" type="radio" value="bicolor" checked> Биколор</label>
+          <label class="choice"><input name="preferred_pattern" type="radio" value="mitted"> Миттед</label>
+          <label class="choice"><input name="preferred_pattern" type="radio" value="colorpoint"> Колорпойнт</label>
+        </fieldset>
+        <fieldset>
+          <legend>О чём хотите узнать</legend>
+          <label class="choice"><input name="interests" type="checkbox" value="care" checked> Уход</label>
+          <label class="choice"><input name="interests" type="checkbox" value="home"> Подготовка дома</label>
+        </fieldset>
+        <label>Когда планируете завести кошку<input name="planned_date" type="date" data-today required></label>
+        <label>Учебное кодовое слово<input name="demo_code" type="password" value="demo" minlength="4" autocomplete="off" required></label>
+        <button type="submit">Отправить анкету</button>
+      </form>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="shell footer-layout">
+    <span>Александр Шевцов · КР 1</span>
+    <!-- Якорь на другой странице, внешний источник и возврат наверх. -->
+    <a href="prepare.html#contacts">Контакты</a>
+    <a href="https://tica.org/breed/ragdoll/" target="_blank" rel="noopener">Профиль TICA ↗</a>
+    <a href="#top">К началу ↑</a>
+  </div>
+</footer>
+</body>
+</html>

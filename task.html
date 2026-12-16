@@ -1,0 +1,65 @@
+<!doctype html>
+<!-- Страница содержит условие задачи №1011, поля X и Y и место для результата. -->
+<html lang="ru" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Решение алгоритмической задачи — Рэгдолл</title>
+  <link rel="icon" href="images/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="js/task.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">К содержанию</a>
+<!-- Общее меню. aria-current отмечает ссылку на открытый документ. -->
+<header class="site-header">
+  <div class="shell header-layout">
+    <a class="wordmark" href="index.html">
+      <img src="images/mark.svg" width="32" height="32" alt="">
+      <span>Рэгдолл</span>
+    </a>
+    <nav class="site-nav" aria-label="Основное меню">
+      <a href="breed.html">О породе</a>
+      <a href="care.html">Уход</a>
+      <a href="gallery.html">Галерея</a>
+      <a href="prepare.html">Перед тем как завести</a>
+      <!-- details и summary открывают подменю без JavaScript. -->
+      <details class="lesson-menu" class="current-section">
+        <summary>Учебные задания</summary>
+        <div class="lesson-links">
+          <a href="passport.html">Считывание из DOM</a>
+          <a href="latin.html">Кириллица → латиница</a>
+          <a href="task.html" aria-current="page">Задача №1011</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+<main id="content" class="shell">
+  <header class="page-intro">
+    <h1>Решение алгоритмической задачи</h1>
+    <p class="lead">Вариант №1011. Вычислите значение функции для заданных X и Y.</p>
+  </header>
+  <section class="panel calculator" aria-label="Калькулятор">
+    <p class="formula">Z = 1 / (X × Y)</p>
+    <form id="task-form" class="stack-form">
+      <div class="field-pair">
+        <label>X<input id="x" name="x" type="number" step="any" value="2" required></label>
+        <label>Y<input id="y" name="y" type="number" step="any" value="4" required></label>
+      </div>
+      <button type="submit">Вычислить</button>
+      <output id="task-result" for="x y" role="status"></output>
+    </form>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="shell footer-layout">
+    <span>Александр Шевцов · КР 1</span>
+    <!-- Якорь на другой странице, внешний источник и возврат наверх. -->
+    <a href="prepare.html#contacts">Контакты</a>
+    <a href="https://tica.org/breed/ragdoll/" target="_blank" rel="noopener">Профиль TICA ↗</a>
+    <a href="#top">К началу ↑</a>
+  </div>
+</footer>
+</body>
+</html>

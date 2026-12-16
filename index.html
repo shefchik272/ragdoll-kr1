@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- Главная страница знакомит с породой и ведёт к разделам сайта. -->
+<html lang="ru" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Путеводитель по породе — Рэгдолл</title>
+  <link rel="icon" href="images/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#content">К содержанию</a>
+<!-- Общее меню. aria-current отмечает ссылку на открытый документ. -->
+<header class="site-header">
+  <div class="shell header-layout">
+    <a class="wordmark" href="index.html" aria-current="page">
+      <img src="images/mark.svg" width="32" height="32" alt="">
+      <span>Рэгдолл</span>
+    </a>
+    <nav class="site-nav" aria-label="Основное меню">
+      <a href="breed.html">О породе</a>
+      <a href="care.html">Уход</a>
+      <a href="gallery.html">Галерея</a>
+      <a href="prepare.html">Перед тем как завести</a>
+      <!-- details и summary открывают подменю без JavaScript. -->
+      <details class="lesson-menu">
+        <summary>Учебные задания</summary>
+        <div class="lesson-links">
+          <a href="passport.html">Считывание из DOM</a>
+          <a href="latin.html">Кириллица → латиница</a>
+          <a href="task.html">Задача №1011</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+<main id="content" class="shell">
+  <section class="hero" aria-labelledby="headline">
+    <div class="hero-copy">
+      <h1 id="headline">Рэгдолл</h1>
+      <p class="lead">Голубые глаза, мягкая шерсть и привычка быть рядом. Путеводитель по породе для тех, кто хочет лучше её узнать.</p>
+      <div class="actions">
+        <a class="button" href="breed.html">Узнать о породе <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="care.html">Как ухаживать</a>
+      </div>
+    </div>
+    <figure class="hero-photo">
+      <img src="images/hero.jpg" width="1440" height="1080" alt="Длинношёрстный рэгдолл с голубыми глазами у льняной шторы" fetchpriority="high">
+      <figcaption>Рэгдолл с рисунком биколор</figcaption>
+    </figure>
+  </section>
+  <section id="history" class="history">
+    <h2>Как появилась порода</h2>
+    <div>
+      <p>Порода появилась в Калифорнии в 1960-х годах. Разведение начала Энн Бейкер. Название Ragdoll переводится как «тряпичная кукла» и отсылает к расслабленной позе, которую некоторые кошки принимают на руках.</p>
+      <a class="text-link" href="https://tica.org/breed/ragdoll/" target="_blank" rel="noopener">История породы на сайте TICA ↗</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="shell footer-layout">
+    <span>Александр Шевцов · КР 1</span>
+    <!-- Якорь на другой странице, внешний источник и возврат наверх. -->
+    <a href="prepare.html#contacts">Контакты</a>
+    <a href="https://tica.org/breed/ragdoll/" target="_blank" rel="noopener">Профиль TICA ↗</a>
+    <a href="#top">К началу ↑</a>
+  </div>
+</footer>
+</body>
+</html>

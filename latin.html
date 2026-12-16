@@ -1,0 +1,73 @@
+<!doctype html>
+<!-- Страница показывает, как по кнопке менять написание имени и фамилии на развороте паспорта. -->
+<html lang="ru" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Изменяем кириллицу на латиницу по клику — Рэгдолл</title>
+  <link rel="icon" href="images/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="js/latin.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#content">К содержанию</a>
+<!-- Общее меню. aria-current отмечает ссылку на открытый документ. -->
+<header class="site-header">
+  <div class="shell header-layout">
+    <a class="wordmark" href="index.html">
+      <img src="images/mark.svg" width="32" height="32" alt="">
+      <span>Рэгдолл</span>
+    </a>
+    <nav class="site-nav" aria-label="Основное меню">
+      <a href="breed.html">О породе</a>
+      <a href="care.html">Уход</a>
+      <a href="gallery.html">Галерея</a>
+      <a href="prepare.html">Перед тем как завести</a>
+      <!-- details и summary открывают подменю без JavaScript. -->
+      <details class="lesson-menu" class="current-section">
+        <summary>Учебные задания</summary>
+        <div class="lesson-links">
+          <a href="passport.html">Считывание из DOM</a>
+          <a href="latin.html" aria-current="page">Кириллица → латиница</a>
+          <a href="task.html">Задача №1011</a>
+        </div>
+      </details>
+    </nav>
+  </div>
+</header>
+<main id="content" class="shell">
+  <header class="page-intro">
+    <h1>Изменяем кириллицу на латиницу по клику</h1>
+    <p class="lead">Кнопка переключает написание имени и фамилии. Год рождения остаётся числом.</p>
+  </header>
+
+  <!-- Бланк и портрет хранятся в одном файле. Поверх изображения расположены только HTML-поля. -->
+  <figure id="passport" class="passport-example">
+    <div class="passport-scan">
+      <img src="images/passport-ragdoll.jpg" width="720" height="900" alt="Учебный разворот паспорта с фотографией рэгдолла">
+      <!-- Скрипт находит поля по ID и меняет текст поверх разворота. -->
+      <dl class="passport-scan-data">
+        <dt>Фамилия</dt><dd id="surname">Шевцов</dd>
+        <dt>Имя</dt><dd id="first-name">Александр</dd>
+        <dt>Год рождения</dt><dd id="birth-year">2002</dd>
+      </dl>
+    </div>
+    <figcaption>Учебный разворот страниц 2 и 3 паспорта.</figcaption>
+  </figure>
+
+  <div class="actions">
+    <button id="toggle-latin" type="button">Показать латиницей</button>
+    <p id="latin-result" role="status"></p>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="shell footer-layout">
+    <span>Александр Шевцов · КР 1</span>
+    <!-- Якорь на другой странице, внешний источник и возврат наверх. -->
+    <a href="prepare.html#contacts">Контакты</a>
+    <a href="https://tica.org/breed/ragdoll/" target="_blank" rel="noopener">Профиль TICA ↗</a>
+    <a href="#top">К началу ↑</a>
+  </div>
+</footer>
+</body>
+</html>
